@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <tittle>ЛАУРЕЛЬ | Лагерь, который выбрал их</tittle>
+        <link rel="icon" type="image/png" sizes="32x32" href="photo/logomini.png?v=2">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        html {
+      scroll-behavior: smooth;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+    }
+    {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #0a0a0a; /* Почти черный */
+      color: #d1d1d1; /* Светло-серый текст */
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden; /* Убираем горизонтальный скролл */
+    }
+
+    /* Главный экран (Hero) */
+    .hero {
+      height: 100vh; /* Высота на весь экран */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      /* Пока используем градиент, но потом ты сможешь вставить сюда картинку леса */
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.9)), 
+                  url('photo/laurelbcg2.png') center/cover no-repeat;
+      background-size: cover;
+      background-position: center top;
+      position: relative;
+      padding: 20px;
+    }
+
+    .main-logo {
+      max-width: 80%; /* Чтобы не вылезала за экран на телефонах */
+      width: 600px;
+      margin-bottom: 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #a0a0a0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    /* Простая анимация появления */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Кнопка "Узнать больше" */
+    .btn-enter {
+      margin-top: 40px;
+      padding: 15px 30px;
+      background-color: transparent;
+      color: #fff;
+      border: 1px solid #8b0000;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .btn-enter:hover {
+      background-color: #8b0000;
+      box-shadow: 0 0 15px rgba(139, 0, 0, 0.6)
+    }
+        /* --- Секция персонажей --- */
+    .characters-section {
+      padding: 80px 20px;
+      background-color: #0a0a0a;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      color: #ffffff;
+      margin-bottom: 50px;
+      letter-spacing: 2px;
+    }
+
+    .characters-grid {
+      display: flex;
+      flex-wrap: wrap; /* Разрешаем перенос на новую строку */
+      justify-content: center;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .character-card {
+      background-color: #121212;
+      border: 1px solid #333;
+      border-radius: 10px;
+      width: 280px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Эффект при наведении на карточку */
+    .character-card:hover {
+      transform: translateY(-10px); /* Приподнимается */
+      border-color: #8b0000; /* Рамка становится кроваво-красной */
+      box-shadow: 0 10px 20px rgba(139, 0, 0, 0.4); /* Красное свечение */
+    }
+
+    .character-card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-bottom: 1px solid #333;
+    }
+
+    .character-card h3 {
+      font-family: 'Cinzel', serif;
+      color: #fff;
+      font-size: 1.5rem;
+      margin: 15px 0 5px;
+    }
+
+    .character-card .role {
+      color: #8b0000;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    /* --- Модальное окно (Всплывающее) --- */
+    .modal {
+      display: none; /* Скрыто по умолчанию */
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85); /* Темный фон */
+      backdrop-filter: blur(5px); /* Размытие фона (очень красиво) */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: #1a1a1a;
+      padding: 40px;
+      border: 1px solid #8b0000;
+      border-radius: 10px;
+      max-width: 500px;
+      width: 90%;
+      text-align: left;
+      position: relative;
+      box-shadow: 0 0 30px rgba(139, 0, 0, 0.5);
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      color: #888;
+      font-size: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .close-btn:hover {
+      color: #e74c3c;
+    }
+
+    .modal-content h2 {
+      font-family: 'Cinzel', serif;
+      color: #fff;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .modal-content p {
+      color: #ccc;
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+        /* --- Секция локаций --- */
+    .locations-section {
+      padding: 80px 20px;
+      background-color: #050505; /* Еще более темный фон для контраста */
+      text-align: center;
+    }
+
+    .locations-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .location-item {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      height: 400px;
+      overflow: hidden;
+      border-radius: 5px;
+      border: 1px solid #222;
+      cursor: pointer;
+    }
+
+    .location-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: grayscale(40%) brightness(0.6); /* Слегка приглушаем цвета для мрачности */
+    }
+
+    /* Эффект при наведении на локацию */
+    .location-item:hover img {
+      transform: scale(1.1); /* Картинка увеличивается */
+      filter: grayscale(0%) brightness(0.8); /* Цвета становятся ярче */
+    }
+
+    .location-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 30px 20px;
+      background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0)); /* Градиент снизу вверх */
+      text-align: left;
+      transform: translateY(20px);
+      transition: transform 0.4s ease;
+    }
+
+    .location-item:hover .location-info {
+      transform: translateY(0); /* Текст чуть-чуть поднимается при наведении */
+    }
+
+    .location-info h3 {
+      font-family: 'Cinzel', serif;
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .location-info p {
+      color: #bbb;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      opacity: 0; /* Текст изначально невидим */
+      transition: opacity 0.4s ease;
+    }
+
+    .location-item:hover .location-info p {
+      opacity: 1; /* Текст появляется при наведении */
+    }
+        /* --- Новое оформление модального окна --- */
+    .modal-body {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .modal-body img {
+      width: 150px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid #8b0000; /* Красная рамка для атмосферы */
+    }
+
+    .modal-text {
+      flex-grow: 1; /* Текст занимает всё оставшееся место */
+    }
+
+    .modal-text h2 {
+      margin-top: 0;
+    }
+
+    /* Адаптивность: на телефонах картинка встанет над текстом */
+    @media (max-width: 500px) {
+      .modal-body {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .modal-body img {
+        width: 100%;
+        height: auto;
+        margin-bottom: 15px;
+      }
+    }
+        /* --- Секция Предыстории --- */
+    /* --- Секция Архива с вкладками --- */
+    .lore-section {
+      padding: 80px 20px;
+      background-color: #0d0d0d;
+      display: flex;
+      justify-content: center;
+    }
+
+    .lore-wrapper {
+      max-width: 900px;
+      width: 100%;
+    }
+
+    /* Стили для кнопок-вкладок */
+    .lore-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      background-color: #1a1a1a;
+      color: #888;
+      border: 1px solid #333;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      border-radius: 5px;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+      border-color: #8b0000;
+    }
+
+    /* Активная вкладка */
+    .tab-btn.active {
+      background-color: #8b0000;
+      color: #fff;
+      border-color: #8b0000;
+    }
+
+    /* Контейнер для текста */
+    .lore-content-container {
+      background-color: #151515;
+      padding: 40px;
+      border-left: 4px solid #8b0000;
+      border-radius: 5px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      min-height: 200px; /* Чтобы окно не прыгало, если текста мало */
+    }
+
+    /* Текст глав */
+    .chapter-content {
+      display: none; /* По умолчанию все главы скрыты */
+      color: #bbb;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .chapter-content p {
+      margin-bottom: 20px;
+    }
+
+    /* Активная глава (видима) */
+    .active-chapter {
+      display: block;
+    }
+
+    .lore-text {
+      color: #bbb;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .lore-text p {
+      margin-bottom: 20px;
+    }
+
+    .lore-text blockquote {
+      margin-top: 30px;
+      padding: 15px 20px;
+      background-color: #1a1a1a;
+      border-left: 2px solid #555;
+      font-style: italic;
+      color: #e74c3c;
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+    }
+        /* Кнопка управления музыкой */
+    #music-btn {
+      position: fixed; /* Фиксируем на экране */
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background-color: rgba(20, 20, 20, 0.8);
+      color: white;
+      border: 1px solid #8b0000;
+      border-radius: 50%; /* Делаем круглой */
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 9999; /* Чтобы всегда была поверх всего */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.3s;
+      backdrop-filter: blur(5px);
+    }
+
+    #music-btn:hover {
+      background-color: #8b0000;
+      transform: scale(1.1);
+    }
+        /* Кнопка "Наверх" */
+    #top-btn {
+      position: fixed;
+      bottom: 80px; /* Ставим чуть выше кнопки музыки */
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background-color: rgba(20, 20, 20, 0.8);
+      color: white;
+      border: 1px solid #8b0000;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      /* Изначально кнопка невидима и не кликабельна */
+      opacity: 0;
+      pointer-events: none; 
+      transition: opacity 0.4s ease, background-color 0.3s;
+      backdrop-filter: blur(5px);
+    }
+
+    #top-btn:hover {
+      background-color: #8b0000;
+    }
+
+    /* Класс, который делает кнопку видимой */
+    #top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+        /* --- Подвал сайта --- */
+    .site-footer {
+      background-color: #050505; /* Самый темный фон, чтобы отделить от основного контента */
+      padding: 50px 20px;
+      text-align: center;
+      border-top: 1px solid #1a1a1a; /* Тонкая линия сверху для разделения */
+    }
+
+    .footer-content h3 {
+      font-family: 'Cinzel', serif;
+      color: #8b0000; /* Наш фирменный кроваво-красный */
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .footer-content p {
+      color: #777;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      font-style: italic; /* Цитата курсивом */
+    }
+
+    .footer-content .copyright {
+      font-size: 0.8rem;
+      color: #444; /* Темно-серый, чтобы не отвлекать внимание */
+      font-style: normal; 
+      margin-top: 20px;
+    }
+        /* --- Мобильная адаптивность --- */
+    @media (max-width: 600px) {
+      /* Уменьшаем заголовки на главном экране, чтобы не вылезали */
+      .hero h1 {
+        font-size: 3rem; 
+        letter-spacing: 5px; 
+      }
+      .hero p {
+        font-size: 0.9rem;
+      }
+
+      /* Убираем огромные отступы у карточек локаций, чтобы они были на всю ширину */
+      .location-item {
+        max-width: 100%;
+        height: 300px;
+      }
+
+      /* Добавляем отступ в самый низ подвала, чтобы кнопки музыки и скролла не перекрывали текст */
+      .site-footer {
+        padding-bottom: 120px; 
+      }
+            /* Исправляем модальное окно на телефонах */
+      .modal-content {
+        width: 95%; /* Чуть шире, но не на весь экран */
+        padding: 20px; /* Уменьшаем отступы, чтобы окно не распирало */
+      }
+
+      .modal-body img {
+        width: 100%;
+        max-width: 200px; /* Ограничиваем размер картинки на телефоне */
+        height: auto;
+        margin-bottom: 15px;
+      }
+    }
+  </style>
+    </head>
+    <body>
+          <!-- Фоновая музыка -->
+  <!-- Замени ссылку на свой файл, когда скачаешь его в папку (например, sounds/ambient.mp3) -->
+  <audio id="bg-music" loop src="sounds/sound23.mp3"></audio>
+  <button id="top-btn" onclick="scrollToTop()" title="Вернуться наверх">⬆</button>
+
+  <!-- Кнопка выключения/включения музыки (в правом нижнем углу) -->
+  <button id="music-btn" onclick="toggleMusic()" title="Включить/выключить музыку">🔇</button>
+
+  <!-- Кнопка выключения/включения музыки (в правом нижнем углу) -->
+
+  <!-- Главный экран -->
+  <section class="hero">
+    <img src="photo/logo.png" alt="Логотип Лаурель" class="main-logo">
+    <p>Они приехали за приключением</p>
+    <p style="font-size: 0.9rem; margin-top: 5px; color: #8b0000;">Но лагерь уже выбрал их</p>
+    
+    <button class="btn-enter" onclick="scrollToArchive()">Войти на территорию</button>
+  </section>
+    <!-- Секция Предыстории -->
+    <!-- Секция Архива с вкладками -->
+  <section id="lore-section" class="lore-section">
+    <div class="lore-wrapper">
+      <h2 class="section-title">Архив Лауреля</h2>
+      
+      <!-- Кнопки переключения глав (Вкладки) -->
+      <div class="lore-tabs">
+        <button class="tab-btn active" onclick="openChapter('chapter1', this)">Глава 1: Прибытие</button>
+        <button class="tab-btn" onclick="openChapter('chapter2', this)">Глава 2: Странности</button>
+        <button class="tab-btn" onclick="openChapter('chapter3', this)">Глава 3: Синяя куртка</button>
+        <!-- Сюда ты будешь добавлять новые кнопки для новых глав -->
+      </div>
+
+      <!-- Контент глав -->
+      <div class="lore-content-container">
+        
+        <!-- Текст Главы 1 -->
+        <div id="chapter1" class="chapter-content active-chapter">
+          <p>Лагерь «Лаурель» когда-то был местом счастливых детских воспоминаний. Но всё изменилось в одну роковую ночь, когда вспыхнул пожар, унесший множество жизней. Десятилетия территория стояла заброшенной, пока её не выкупила таинственная корпорация.</p>
+          <p>Этим летом лагерь объявил о «Грандиозном открытии». Чтобы набить клиентскую базу, они предложили первым гостям абсолютно бесплатный отдых на выходные. Мия, Элиза, Итан и Одис — студенты, которые решили, что это отличный шанс развеяться.</p>
+        </div>
+
+        <!-- Текст Главы 2 -->
+        <div id="chapter2" class="chapter-content">
+          <p>Вскоре они заметили странности. Сотрудники лагеря слишком приветливы.</p>
+          <p>Элиза замечает, как работник разгружавший машину в закрытой части лагеря пристально смотрел на неё с какой-то неестественной улыбкой, а его глаза выражали панический ужас.</p>
+          <p>Девушку это событие сильно встревожило, от чего оставшуюся ночь она боялась лишний раз двинуться на кровати.</p>
+        </div>
+
+        <div id="chapter3" class="chapter-content">
+            <p>Элиза подмечает, что человек в синей куртке оставил в столовой свою книгу. Вроде обычная забывчивость, за которой скрывается что-то более мистическое, чем кажется на первый взгляд. Остальные ребята не придают этому никакого значения, однако Элиза решает задать вопрос администратору Ханне, которая обещает разобраться с этим. Выходя из столовой она бросает взгляд на стол: книга пропала.</p>
+            <p>В конце концов, ничего необычного в этом не было.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  </section>
+    <!-- Секция с персонажами -->
+  <section class="characters-section">
+    <h2 class="section-title">Главные герои</h2>
+    
+    <div class="characters-grid">
+      <!-- Карточка 1: Мия -->
+            <div class="character-card" onclick="openModal('Мия', 'Спокойная и рассудительная, немного наивная, но сильная внутри. Часто переживает и сомневается в себе,боится быть обузой,но всегда старается поддерживать других. Видит красоту в мелочах и умеет замечать хорошее даже в самые плохие моменты.', 'photo/mia44.png')">
+        <img src="photo/mia.png" alt="Мия">
+        <h3>Мия</h3>
+        <p class="role">Голос разума</p>
+      </div>
+
+      <!-- Карточка 2: Элиза -->
+      <div class="character-card" onclick="openModal('Элиза', 'Стойкая, бойкая, упрямая, умная, с чувством юмора, не боится трудностей. В глубине - добрая, заботливая, ценит близких. Замечает то, на что другие обычно не обращают внимания.', 'photo/elisa44.png')">
+        <img src="photo/elisa.png" alt="Элиза">
+        <h3>Элиза</h3>
+        <p class="role">Наблюдатель</p>
+      </div>
+
+      <!-- Карточка 3: Итан -->
+      <div class="character-card" onclick="openModal('Итан', 'Холодный, отстранённый, мало говорит, не показывает эмоций, недоступный. Поехал в лагерь только потому, что его уговорил Одис.', 'photo/itan44.png')">
+        <img src="photo/itan.png" alt="Итан">
+        <h3>Итан</h3>
+        <p class="role">Защитник</p>
+      </div>
+
+      <!-- Карточка 4: Одис -->
+      <div class="character-card" onclick="openModal('Одис', 'Харизматичный, общительный, легкомысленный, импульсивный, но с добрым сердцем. Постоянно шутит, при этом всегда поддерживает друзей и первый лезет в любую авантюру. Боится серьёзности и старается не думать о плохом, но за маской лёгкости скрывает больше, чем показывает.', 'photo/odis44.png')">
+        <img src="photo/odis.png" alt="Одис">
+        <h3>Одис</h3>
+        <p class="role">Скептик</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Модальное окно (появится при клике) -->
+  <div id="character-modal" class="modal" onclick="closeModalOnBackground(event)">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      
+      <!-- Контейнер для картинки и текста -->
+      <div class="modal-body">
+        <!-- Сюда будет подгружаться картинка -->
+        <img id="modal-img" src="" alt="Персонаж">
+        
+        <div class="modal-text">
+          <h2 id="modal-name">Имя</h2>
+          <p id="modal-desc">Описание...</p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  </div>
+    <!-- Секция с локациями -->
+  <section class="locations-section">
+    <h2 class="section-title">Территория Лауреля</h2>
+    
+    <div class="locations-grid">
+      
+      <!-- Локация 1 -->
+      <div class="location-item">
+        <img src="photo/domik.png" alt="Жилые домики">
+        <div class="location-info">
+          <h3>Жилые домики</h3>
+          <p>Уютные коттеджи с каминами и теплым светом. Здесь гости проводят ночи, даже не подозревая, что за ними могут наблюдать.</p>
+        </div>
+      </div>
+
+      <!-- Локация 2 -->
+      <div class="location-item">
+        <img src="photo/zabroshka.png" alt="Сгоревшая часть">
+        <div class="location-info">
+          <h3>Сгоревшая часть</h3>
+          <p>Оцепленная зона, закрытая для посетителей. Именно здесь произошел тот самый пожар много лет назад. Что скрывают руины?</p>
+        </div>
+      </div>
+
+      <!-- Локация 3 -->
+      <div class="location-item">
+        <img src="photo/forest.png" alt="Темный лес">
+        <div class="location-info">
+          <h3>Темный лес</h3>
+          <p>Густые деревья, скрывающие горизонт. По ночам здесь слышны странные звуки, а на опушке часто дежурят сотрудники лагеря.</p>
+        </div>
+      </div>
+
+    </div>
+      <!-- Подвал сайта -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <h3>ЛАУРЕЛЬ</h3>
+      <p>«Иногда худшие решения начинаются с совершенно обычного дня».</p>
+      <p class="copyright">&copy; 2026 Laurel Camp. Все права защищены.</p>
+      <p class="copyright">Сайт создан в учебных целях. Дизайн и код: RAIDAKOU&DEEPSEEK.</p>
+    </div>
+  </footer>
+  </section>
+    <script>
+    function openModal(name, description, imageSrc) {
+      const modal = document.getElementById('character-modal');
+      document.getElementById('modal-name').textContent = name;
+      document.getElementById('modal-desc').textContent = description;
+      document.getElementById('modal-img').src = imageSrc; // Подставляем картинку
+      modal.style.display = 'flex'; 
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('character-modal');
+      modal.style.display = 'none'; // Скрываем окно
+    }
+
+    // Закрытие окна при клике на темный фон
+    function closeModalOnBackground(event) {
+      const modal = document.getElementById('character-modal');
+      // Если кликнули именно по фону (а не по тексту внутри окна)
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+    // Глобальная переменная, чтобы помнить, включена ли музыка
+    let isMusicPlaying = false;
+    const bgMusic = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+
+    function scrollToArchive() {
+      // 1. Плавный скролл к архиву
+      const archive = document.getElementById('lore-section');
+      archive.scrollIntoView({ behavior: 'smooth' });
+
+      // 2. Запускаем музыку при клике (это обходит блокировку браузера)
+      bgMusic.play();
+      isMusicPlaying = true;
+      musicBtn.textContent = "🔊"; // Меняем иконку на "звук включен"
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        bgMusic.pause(); // Ставим на паузу
+        musicBtn.textContent = "🔇"; // Меняем иконку на "выключено"
+        isMusicPlaying = false;
+      } else {
+        bgMusic.play(); // Включаем обратно
+        musicBtn.textContent = "🔊"; 
+        isMusicPlaying = true;
+      }
+    }
+        function openChapter(chapterId, btnElement) {
+      // 1. Скрываем все главы
+      const allChapters = document.querySelectorAll('.chapter-content');
+      allChapters.forEach(chapter => {
+        chapter.classList.remove('active-chapter');
+      });
+
+      // 2. Убираем активный класс у всех кнопок
+      const allTabs = document.querySelectorAll('.tab-btn');
+      allTabs.forEach(tab => {
+        tab.classList.remove('active');
+      });
+
+      // 3. Показываем нужную главу и делаем кнопку активной
+      document.getElementById(chapterId).classList.add('active-chapter');
+      btnElement.classList.add('active');
+    }
+        const topBtn = document.getElementById('top-btn');
+
+    // Слушаем скролл страницы
+    window.addEventListener('scroll', function() {
+      // Если прокрутили больше 300 пикселей
+      if (window.scrollY > 300) {
+        topBtn.classList.add('show'); // Показываем кнопку
+      } else {
+        topBtn.classList.remove('show'); // Прячем кнопку
+      }
+    });
+
+    // Функция возврата наверх
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth' // Плавный скролл
+      });
+    }
+  </script>
+</body>
+</html>
